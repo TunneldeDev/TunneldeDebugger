@@ -142,6 +142,23 @@ export const english: Record<string, string> = {
   "平台 ": "Platform ",
   本地工作区: "Local workspace",
   导出报告: "Export report",
+  开始新一轮: "Start a new round",
+  关闭新一轮: "Close new round",
+  "清空本轮的验收记录、截图、运行历史、导出报告和原生实例数据，未保存的草稿也会清除。项目配置、构建缓存与已归档数据保留。":
+    "Clear this round's records, images, run history, exports and instance data. Unsaved drafts are cleared too; project settings, build caches and archives stay.",
+  "正在读取本轮数据…": "Reading round data…",
+  "先归档到 archives/（可手动恢复）":
+    "Archive to archives/ first (restorable by hand)",
+  "需要先停止桌面实例与测试；运行中的任务会被拒绝。回收站中的记录同样清除。":
+    "Stop desktop instances and tests first; active tasks are rejected. Trashed records are cleared as well.",
+  归档本轮数据: "Archive this round",
+  归档并清空: "Archive and clear",
+  直接删除: "Delete without archiving",
+  归档路径: "Archive path",
+  "本轮数据已归档，可在归档目录中按需恢复：":
+    "This round is archived; restore files from:",
+  "本轮数据已直接删除，没有保留副本。":
+    "This round was deleted without keeping a copy.",
   "正在导出…": "Exporting…",
   报告导出结果: "Report export result",
   报告已保存到本地: "Report saved locally",

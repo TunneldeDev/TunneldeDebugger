@@ -64,6 +64,12 @@ export class AcceptanceStore {
       return structuredClone(record);
     });
   }
+  /** Drop every record, including trashed ones, when a new round starts. */
+  reset() {
+    return this.mutate((records) => {
+      records.length = 0;
+    });
+  }
   restore(id: string) {
     return this.mutate((records) => {
       const record = records.find((item) => item.id === id);

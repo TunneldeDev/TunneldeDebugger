@@ -1894,6 +1894,34 @@ h2 {
   line-height: 1.6;
   margin: 0 0 16px;
 }
+.round-dialog {
+  width: 560px;
+}
+.round-summary {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 12px;
+  color: var(--td-muted);
+}
+.round-summary li {
+  border-bottom: 1px dashed var(--td-border);
+  padding-bottom: 6px;
+}
+.project-fields .round-archive {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--td-text);
+}
+@media (max-width: 1179px) {
+  .round-button span {
+    display: none;
+  }
+}
 .project-fields dl {
   font-size: 12px;
   word-break: break-all;

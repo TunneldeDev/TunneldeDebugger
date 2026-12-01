@@ -41,6 +41,7 @@ Use `pnpm dev --target /absolute/checkout --data /absolute/local-data --port 476
 - **Tests**: discover Vitest, Rust, Node, Playwright and native tasks; expand files/cases, run selections or all discovered tests, inspect output, duration, failures and cancellation. Node dynamic cases join the tree after execution. Initial Rust discovery compiles test binaries.
 - **Desktop instances**: start an isolated Tunnelde in UI simulation or real-service mode. Real-service checks cover hosts, settings, file editing and controlled SSH/SFTP, including moving production panels into native windows and back.
 - **Acceptance**: save issue titles, descriptions, steps, expected results and conclusions; capture the current scene or upload, paste and annotate images. Drafts survive navigation and reload. Search, edit, move history to Trash or restore it and export saved records as JSON. Automated checks and manual conclusions remain separate.
+- **New round**: after stopping instances and tests, clear this round's acceptance records, images, run history, exports and instance data, optionally archiving it under `archives/` first. Project settings, build caches and existing archives stay.
 
 Native mock switching recreates the document. Real-service resets create a new profile. Manual native operations report an ownership error while a queued native test owns the instance.
 

@@ -30,6 +30,7 @@ import { NativeRunner } from "./native-runner";
 import { NativeManager } from "./native";
 import { PublicError } from "./public-error";
 import { ReportExporter } from "./report";
+import { resetRound, roundSummary } from "./round";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const argument = (name: string) => {
   const index = process.argv.indexOf(name);
@@ -114,6 +115,7 @@ let frameServer: ViteDevServer | undefined;
 let targetServer: ViteDevServer | undefined;
 let targetError: string | undefined;
 let reconfiguring = false;
+let resetting = false;
 async function ensureNativeFrontend() {
   if (!targetServer) {
     targetServer = await createViteServer({
@@ -238,6 +240,8 @@ const server = createHttpServer(async (request, response) => {
       throw new PublicError(
         "正在应用项目配置 / Project reconfiguration in progress",
       );
+    if (resetting && request.method !== "GET")
+      throw new PublicError("正在清空本轮数据 / Round reset in progress");
     const readOnly =
       [
         "/api/events",
@@ -248,6 +252,7 @@ const server = createHttpServer(async (request, response) => {
         "/api/tests",
         "/api/report",
         "/api/acceptance/trash",
+        "/api/round",
       ].includes(url.pathname) ||
       /^\/api\/reports\/[^/]+\.zip$/.test(url.pathname) ||
       url.pathname.startsWith("/artifacts/") ||
@@ -475,6 +480,43 @@ const server = createHttpServer(async (request, response) => {
       if (browserReady.size > 300)
         browserReady.delete(browserReady.keys().next().value!);
       json(response, { ticket });
+      return;
+    }
+    if (url.pathname === "/api/round" && request.method === "GET") {
+      json(response, await roundSummary(data));
+      return;
+    }
+    if (url.pathname === "/api/round/reset") {
+      const input = await body(request);
+      if (typeof input.archive !== "boolean")
+        throw new PublicError("需要指定是否归档本轮数据 / archive flag required");
+      if (
+        scheduler.runs.some((run) =>
+          ["running", "queued"].includes(run.status),
+        ) ||
+        discovering.size ||
+        ["starting", "applying", "ready"].includes(native.state.state)
+      )
+        throw new PublicError(
+          "请先停止实例和测试再开始新一轮 / Stop instances and tests before starting a new round",
+        );
+      resetting = true;
+      try {
+        await native.stop();
+        const archived = await resetRound(data, input.archive);
+        for (const name of Object.keys(artifacts)) delete artifacts[name];
+        await Promise.all([
+          acceptance.reset(),
+          artifactsStore.write(artifacts),
+          scheduler.reset(),
+        ]);
+        native.reset();
+        browserReady.clear();
+        changed();
+        json(response, { ...archived, summary: await roundSummary(data) });
+      } finally {
+        resetting = false;
+      }
       return;
     }
     if (url.pathname === "/api/acceptance/trash") {

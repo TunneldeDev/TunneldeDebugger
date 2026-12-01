@@ -1,4 +1,5 @@
 import { ProjectSettingsDialog } from "./project-settings";
+import { RoundDialog } from "./round-dialog";
 import { AnsiText } from "./ansi-text";
 import { Select } from "./select";
 import {
@@ -34,6 +35,7 @@ import {
   Play,
   Plus,
   RefreshCw,
+  RotateCcw,
   Search,
   Settings2,
   Square,
@@ -124,6 +126,8 @@ export function Workbench() {
     "scenes",
   );
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [roundOpen, setRoundOpen] = useState(false);
+  const [round, setRound] = useState(0);
   const [projectGeneration, setProjectGeneration] = useState(0);
   const [config, setConfig] = useState<Config>();
   const [scenes, setScenes] = useState<ScenarioDefinition[]>([]);
@@ -481,6 +485,15 @@ export function Workbench() {
         >
           <Download size={14} />
           <span>{exporting ? "正在导出…" : "导出报告"}</span>
+        </button>
+        <button
+          className="text-button round-button"
+          onClick={() => setRoundOpen(true)}
+          aria-label="开始新一轮"
+          title="开始新一轮"
+        >
+          <RotateCcw size={14} />
+          <span>新一轮</span>
         </button>
       </header>
       <div className="layout">
@@ -1540,7 +1553,7 @@ export function Workbench() {
             {config && scene && (
               <div hidden={tool !== "acceptance"}>
                 <AcceptancePanel
-                  key={`${selected}:${section === "native" ? mode : "browser"}:${JSON.stringify(parameters)}:${acceptanceSource?.path}:${acceptanceSource?.revision}:${acceptanceSource?.dirtyFingerprint}`}
+                  key={`${round}:${selected}:${section === "native" ? mode : "browser"}:${JSON.stringify(parameters)}:${acceptanceSource?.path}:${acceptanceSource?.revision}:${acceptanceSource?.dirtyFingerprint}`}
                   scene={scene}
                   parameters={parameters}
                   target={section === "native" ? mode : "browser"}
@@ -1577,6 +1590,21 @@ export function Workbench() {
             setChecked(new Set());
             setSnapshot(undefined);
             setDiagnostics([]);
+            await refresh();
+          }}
+        />
+      )}
+      {roundOpen && (
+        <RoundDialog
+          locale={uiLocale}
+          onClose={() => setRoundOpen(false)}
+          onReset={async () => {
+            setRound((value) => value + 1);
+            setSelectedRun(undefined);
+            setSnapshot(undefined);
+            setDiagnostics([]);
+            setExported(undefined);
+            setChecked(new Set());
             await refresh();
           }}
         />

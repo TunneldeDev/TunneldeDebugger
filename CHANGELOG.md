@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- A **New round** action in the workbench top bar clears everything owned by the current round: acceptance records (including Trash), screenshots, run history, exported reports, native instance directories and instance logs, plus unsubmitted browser drafts. Data is archived under `archives/round-<timestamp>/` by default, and project settings, build caches and existing archives are preserved. Resets are refused while tests or native instances are active. Exposed as `GET /api/round` and `POST /api/round/reset`.
+
 ## [0.1.1] - 2026-11-25
 
 ### Added

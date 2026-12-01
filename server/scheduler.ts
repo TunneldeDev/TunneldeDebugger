@@ -151,6 +151,12 @@ export class Scheduler {
       this.active = false;
     }
   }
+  /** Drop round-scoped run history; callers stop active runs first. */
+  async reset() {
+    this.runs = [];
+    await this.store.write([]);
+    this.changed();
+  }
   async dispose() {
     for (const controller of this.controllers.values()) controller.abort();
     const deadline = Date.now() + 5000;

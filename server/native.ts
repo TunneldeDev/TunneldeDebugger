@@ -464,6 +464,12 @@ export class NativeManager {
       throw new Error(`Screenshot capture failed: ${result.output}`);
     return name;
   }
+  /** Clear round-scoped logs and invalidate stale generations after stopping. */
+  reset() {
+    this.logs = [];
+    this.state = { state: "stopped", generation: this.state.generation + 1 };
+    this.changed();
+  }
   async stop() {
     this.starting?.abort();
     const child = this.child;
