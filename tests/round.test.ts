@@ -10,7 +10,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { resetRound, roundSummary } from "../server/round";
 import { AcceptanceStore } from "../server/acceptance";
 import { JsonStore } from "../server/storage";
@@ -118,7 +118,7 @@ test("archiving a round moves records, images, runs, exports and instances; proj
       screenshots: 0,
       runs: 0,
       exports: 0,
-      archives: [archived.split("/").at(-1)!],
+      archives: [basename(archived)],
     });
     // An already cleared round has nothing left to move.
     assert.deepEqual(await resetRound(data, true), {});
@@ -141,7 +141,7 @@ test("deleting a round removes its data without touching earlier archives", asyn
     await missing(join(data, "artifacts"));
     assert.ok(archived.archivedTo);
     assert.deepEqual(await readdir(join(data, "archives")), [
-      archived.archivedTo!.split("/").at(-1)!,
+      basename(archived.archivedTo!),
     ]);
     assert.equal(
       JSON.parse(
