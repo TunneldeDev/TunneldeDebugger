@@ -59,9 +59,6 @@ test("a new round clears records, images, runs and exports while keeping project
     .getByRole("button", { name: "归档并清空" })
     .click();
   await expect(page.getByRole("status")).toContainText("已开始新一轮");
-  await expect(page.getByLabel("归档路径", { exact: true })).toHaveValue(
-    /archives\/round-/,
-  );
   const after = await (await request.get("/api/round")).json();
   expect(after.records).toBe(0);
   expect(after.trashed).toBe(0);
@@ -70,6 +67,8 @@ test("a new round clears records, images, runs and exports while keeping project
   expect(after.exports).toBe(0);
   expect(after.archives).toHaveLength(before.archives.length + 1);
   const archived = join(settings.dataDirectory, "archives", after.archives.at(-1)!);
+  expect(after.archives.at(-1)).toMatch(/^round-/);
+  await expect(page.getByLabel("归档路径", { exact: true })).toHaveValue(archived);
   const records = JSON.parse(
     await readFile(join(archived, "acceptance.json"), "utf8"),
   );

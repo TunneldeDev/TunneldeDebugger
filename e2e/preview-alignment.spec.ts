@@ -39,7 +39,8 @@ test("settings group navigation keeps the application aligned inside the scaled 
           scaleY
         );
       }, groupId);
-    expect(offset).toBeCloseTo(12, 0);
+    // Fractional font metrics and integer scroll offsets can differ by a CSS pixel.
+    expect(Math.abs(offset - 12)).toBeLessThan(1);
     await frame
       .getByRole("button", { name: "文本编辑器", exact: true })
       .click();

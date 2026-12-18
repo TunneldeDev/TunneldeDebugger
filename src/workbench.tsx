@@ -454,7 +454,7 @@ export function Workbench() {
           <option value="en-US">English</option>
         </Select>
         <div className="brand">
-          <img className="brand-icon" src="/app-icon.svg" alt="" />
+          <img className="brand-icon" src="/app-icon.png" alt="" />
           <strong>
             Tunnelde<span>Debugger</span>
           </strong>
@@ -463,7 +463,7 @@ export function Workbench() {
         <div className="workspace-path">
           本地工作区<span className="divider">/</span>
           <span title={config?.source.path}>
-            {config?.source.path.split("/").at(-1) ?? "连接中…"}
+            {config?.source.path.split(/[\\/]/).at(-1) ?? "连接中…"}
           </span>
           <code>{config?.source.revision.slice(0, 7)}</code>
         </div>
