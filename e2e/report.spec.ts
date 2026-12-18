@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { strFromU8, unzipSync } from "fflate";
 
 test("export downloads a portable archive and shows its durable local path", async ({
@@ -7,13 +8,14 @@ test("export downloads a portable archive and shows its durable local path", asy
 }) => {
   await page.goto("/");
   const saved = await (await page.request.get("/api/report")).json();
+  const settings = await (await page.request.get("/api/settings")).json();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "导出报告", exact: true }).click();
   const file = await download;
   expect(file.suggestedFilename()).toMatch(/^tunnelde-acceptance-.*\.zip$/);
   await expect(page.getByRole("status")).toContainText("报告已保存到本地");
   await expect(page.getByLabel("导出报告路径", { exact: true })).toHaveValue(
-    /exports\/tunnelde-acceptance-.*\.zip$/,
+    join(settings.dataDirectory, "exports", file.suggestedFilename()),
   );
   const files = unzipSync(await readFile((await file.path())!));
   const report = JSON.parse(strFromU8(files["report.json"]!));
