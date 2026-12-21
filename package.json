@@ -24,24 +24,24 @@
     "docs:coverage": "tsx scripts/generate-coverage.ts"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.12.5",
-    "@vitejs/plugin-react": "6.3.0",
+    "@tauri-apps/api": "^2.13.0",
+    "@vitejs/plugin-react": "6.3.1",
     "cross-spawn": "^8.0.0",
-    "fflate": "^0.8.3",
-    "lucide-react": "1.81.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "1.94.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "vite": "8.4.0"
+    "vite": "8.4.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.0",
-    "@tauri-apps/cli": "2.12.6",
+    "@playwright/test": "^1.66.1",
+    "@tauri-apps/cli": "2.13.1",
     "@types/cross-spawn": "^6.0.6",
-    "@types/node": "^24.19.4",
-    "@types/react": "19.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "tsx": "^4.20.0",
-    "typescript": "7.0.2"
+    "tsx": "^4.23.16",
+    "typescript": "7.1.2"
   },
   "description": "A browser and Tauri workbench for Tunnelde development, test orchestration, isolated native scenarios and traceable acceptance evidence.",
   "homepage": "https://github.com/TunneldeDev/TunneldeDebugger#readme",
