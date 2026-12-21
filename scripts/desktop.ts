@@ -1,4 +1,4 @@
-import spawn from "cross-spawn";
+import { spawn } from "cross-spawn";
 import { fileURLToPath } from "node:url";
 import { join, resolve } from "node:path";
 import { mkdir, writeFile } from "node:fs/promises";

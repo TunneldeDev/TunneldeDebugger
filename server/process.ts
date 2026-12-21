@@ -1,5 +1,5 @@
 import type { ChildProcess } from "node:child_process";
-import spawn from "cross-spawn";
+import { spawn } from "cross-spawn";
 import { StringDecoder } from "node:string_decoder";
 export interface ProcessResult {
   code: number | null;
